@@ -1,0 +1,21 @@
+<!-- templates/index.html -->
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Privacy Web Analyzer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h2>🔒 Privacy Web Analyzer</h2>
+      <form action="/analyze" method="post">
+        <input type="text" name="url" placeholder="Enter URL (e.g., example.com or https://example.com)" required>
+        <button type="submit">Analyze</button>
+      </form>
+      <p class="hint">Tip: you can enter domain with or without scheme (www or not).</p>
+    </div>
+  </div>
+</body>
+</html>

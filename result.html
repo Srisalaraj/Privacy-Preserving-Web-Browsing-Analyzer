@@ -1,0 +1,42 @@
+<!-- templates/result.html -->
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Analysis Result</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h2>🔍 Analysis Result</h2>
+
+      {% if error %}
+        <div class="alert">{{ error }}</div>
+      {% elif invalid %}
+        <div class="alert warning">⚠️ Invalid Input — Please enter a valid website URL.</div>
+        <p>Entered: <span class="muted">{{ url }}</span></p>
+      {% else %}
+        <p><strong>URL:</strong> <span class="muted">{{ url }}</span></p>
+        <p><strong>Hash:</strong> {{ hash }}</p>
+        <p><strong>Label:</strong> <span class="label {{ label|lower }}">{{ label }}</span></p>
+        <p><strong>Suspicion Probability:</strong> {{ probability }}%</p>
+        <p><strong>Risk Tier:</strong> <span class="muted">{{ risk_tier }}</span></p>
+        <p><strong>Purpose:</strong> {{ purpose }}</p>
+
+        <h4>Quick Explainability</h4>
+        <ul>
+          {% for k,v in explain.items() %}
+            <li><b>{{ k }}:</b> {{ v }}</li>
+          {% endfor %}
+        </ul>
+
+        <p class="open-note">⚠️ Opening unknown URLs can be risky. If you choose to open, do so intentionally.</p>
+        <a href="{{ url }}" target="_blank" rel="noopener noreferrer" class="open-btn">Open URL (in new tab)</a>
+      {% endif %}
+
+      <a href="/" class="back">← Analyze another URL</a>
+    </div>
+  </div>
+</body>
+</html>
